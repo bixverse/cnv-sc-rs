@@ -3,6 +3,11 @@
 Versioned independently of the `cnv-sc-rs` core; `__core_version__` gives the
 vendored core.
 
+## 0.1.2
+
+- Built against `cnv-sc-rs` 0.3.0. No Python API change, results
+  unchanged at the same seed.
+
 ## 0.1.1
 
 - Built against `cnv-sc-rs` 0.2.0. No Python API change; block read failures
