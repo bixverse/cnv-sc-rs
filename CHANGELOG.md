@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Bumped `ann-search-rs` to 0.15 and `bonsai-rs` to 0.5.1. Breaking, both are
+  part of the public API (`Verbosity`, `CnvFloat`). Results unchanged
+  at the same seed.
+
 ## 0.2.0
 
 - `CnvErrors::CountSource`: a `CellBlocks` source that fails to read a block
