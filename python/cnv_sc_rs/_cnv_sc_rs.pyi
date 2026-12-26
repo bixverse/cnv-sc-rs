@@ -5,7 +5,8 @@ import numpy as np
 __version__: str
 __core_version__: str
 
-class CnvError(Exception): ...
+class CnvError(Exception):
+    """Raised when the cnv-sc-rs Rust core fails."""
 
 def run_cnv(
     indptr: np.ndarray,

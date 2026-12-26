@@ -43,7 +43,8 @@ They are subset to the kept genes, not renormalised.
 
 `res` is a `CnvResult`. Per-cell arrays have one row per input cell; cells
 the pipeline dropped (zero counts) have `res.used == False`, `NaN` in float
-arrays and `-1` in integer ones.
+arrays and `-1` in `leaf` and `clone`. Two exceptions: `bins` still has values
+for them, and `reference` is only `-1` with more than one profile.
 
 ```python
 # consensus segments, a polars DataFrame
@@ -61,7 +62,7 @@ res.reference  # reference profile per cell, index into res.reference_names
 
 `segments["post_col"]` maps a segment row to its column in `p_cnv` and
 `log_odds`. `state` is the HMM label (`amp1`, `del1`, `loh1`, ...),
-`state_post` the retest call (`neu`, `amp`, `del`, `loh`).
+`state_post` the retest call (`neu`, `amp`, `del`).
 
 If no segment comes out non-neutral, the posteriors are empty and
 `p_tumour` is `NaN` throughout, with a warning on the `cnv_sc_rs` logger.
@@ -79,7 +80,7 @@ The knobs people turn first:
 
 | Parameter     | Default | Effect                                              |
 |---------------|---------|-----------------------------------------------------|
-| `min_cells`   | 50      | Smallest pseudobulk; lower it for small samples     |
+| `min_cells`   | 50      | A pseudobulk needs more cells than this             |
 | `init_k`      | 3       | Leaf clusters cut from the cell hierarchy           |
 | `min_llr`     | 5.0     | Evidence a segment needs to count as a CNV          |
 | `max_entropy` | 0.5     | Per-cell uncertainty a segment may have and stay confident |

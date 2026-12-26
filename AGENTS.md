@@ -80,7 +80,7 @@ from running R, never from memory.**
 
 - `python/src/`: the PyO3 crate `cnv-sc-py`, lib `_cnv_sc_rs`.
 - `python/cnv_sc_rs/`: the Python package. `infer_cnv`, `CnvParams` and `CnvResult` in `core.py`, `infer_cnv_adata` in `_anndata.py`, input validation in `_validate.py`, `_cnv_sc_rs.pyi` stubs.
-- `python/tests/`: pytest suite. `python/docs/` is the mkdocs site.
+- `python/tests/`: pytest suite. `python/docs/` is the Zensical site.
 - Versioned independently of the core crate, on purpose. See the comment at the top of `python/Cargo.toml`. The wheel reports the vendored core version as `__core_version__`. Changelog in `python/CHANGELOG.md`.
 - Python 3.10 or newer. Runtime dependencies are numpy, scipy, polars and beartype; `anndata` is an optional extra.
 

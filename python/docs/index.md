@@ -16,7 +16,7 @@ Biotechnology* 2023) and its numerics package hahmmr, both MIT:
    cells, binned along the genome (the inferCNV view).
 2. A cell hierarchy on that signal, cut into pseudobulks.
 3. A Poisson-lognormal HMM per pseudobulk, then consensus segments across
-   pseudobulks, retested for a gain, loss or LOH call.
+   pseudobulks, retested for a gain or loss call.
 4. Per-cell posteriors for every non-neutral segment and a tree-free tumour
    probability per cell.
 

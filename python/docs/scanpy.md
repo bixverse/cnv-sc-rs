@@ -56,6 +56,7 @@ gtf = (
         comment_prefix="#",
         has_header=False,
         quote_char=None,
+        schema_overrides={"chrom": pl.String},
         new_columns=[
             "chrom",
             "src",
@@ -128,7 +129,7 @@ This writes:
 | `obs["cnv_p_tumour"]`    | `1 - p(normal)` per cell                            |
 | `obs["cnv_clone"]`       | Most probable genotype, `0` normal, `-1` not used   |
 | `obs["cnv_leaf"]`        | Leaf cluster of the CNV hierarchy                   |
-| `obs["cnv_reference"]`   | Reference profile per cell, `-1` not used           |
+| `obs["cnv_reference"]`   | Reference profile per cell, see the quickstart      |
 | `uns["cnv"]`             | `chr_pos`, `bins`, `segments`, `reference_names`, `params`, `genome` |
 
 The returned `CnvResult` holds the same plus `log_odds`, `clone_prob`,
@@ -181,7 +182,8 @@ fig.colorbar(im, ax=ax, label="smoothed log ratio")
 
 - Count matrices with float dtype are fine as long as the values are whole
   numbers. Normalised data is rejected.
-- `min_cells` (default 50) is the smallest pseudobulk. On a sample with few
-  cells, lower it through `params=cnv.CnvParams(min_cells=...)`.
-- Stage timings go to stdout with `verbose=True`. In Jupyter they appear in
-  the terminal running the kernel, not in the notebook.
+- A pseudobulk needs more than `min_cells` cells (default 50). On a sample
+  with few cells, lower it through `params=cnv.CnvParams(min_cells=...)`.
+- Stage timings go to stdout with `verbose=True`. In Jupyter on Linux and
+  macOS they show up under the cell; on Windows look in the terminal running
+  the kernel.

@@ -32,6 +32,7 @@ logger = logging.getLogger("cnv_sc_rs")
 Genome = Literal["hg38", "hg19", "none"]
 
 LOG_ODDS_COLUMNS: tuple[str, ...] = ("logbf", "loh", "del", "amp")
+"""Names of the last axis of `CnvResult.log_odds`."""
 
 ##########
 # Params #
@@ -84,8 +85,9 @@ class CnvResult:
 
     Per-cell arrays have one row per input cell. Cells the core dropped (zero
     counts, or no usable reference) have `used == False`, `NaN` in float
-    arrays and `-1` in integer ones. Posterior and clone arrays are `NaN` for
-    every cell when no consensus segment is non-neutral.
+    arrays except `bins`, and `-1` in `leaf` and `clone`. When no consensus
+    segment is non-neutral there are no posteriors: `p_cnv` has no columns,
+    `p_tumour` is `NaN` and `clone` is `-1`.
 
     Args:
         used: Cells that went through the pipeline, `(n_cells,)` bool.
@@ -93,7 +95,7 @@ class CnvResult:
         bin_table: One row per bin: `chrom`, `start`, `end` (bp), `n_genes`.
         leaf: Leaf cluster of the cell hierarchy per cell, `-1` for none.
         segments: One row per consensus segment. `state` is the HMM label,
-            `state_post` the retest call (`neu`, `amp`, `del`, `loh`),
+            `state_post` the retest call (`neu`, `amp`, `del`),
             `p_*` the retest posteriors, `post_col` the column in `p_cnv`
             (null for neutral segments), `confident` whether it passed the
             entropy and LLR filters.
@@ -111,7 +113,8 @@ class CnvResult:
             `state` is `None` unless the segment is multi-state. Genotype 0
             is the empty, normal one.
         reference: Reference profile each cell correlates best with, an
-            index into `reference_names`, `-1` for dropped cells.
+            index into `reference_names`. Dropped cells are `-1` only with
+            more than one profile.
         reference_names: Name per reference profile: the label with
             `reference_labels`, otherwise its column index (`"0"` for pooled
             reference cells).
